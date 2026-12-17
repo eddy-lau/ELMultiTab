@@ -44,20 +44,39 @@
     return CGRectZero;
 }
 
+- (void)safeAreaInsetsDidChange {
+    [super safeAreaInsetsDidChange];
+    for (UIView *v in [self subviews]) {
+        if ([v isKindOfClass:[TabContentView class]]) {
+            TabContentView *tabContentView = (TabContentView *)v;
+            [tabContentView.tabView refreshSafeAreaLayout];
+        }
+    }
+    [self setNeedsLayout];
+}
+
 - (CGFloat) tabScrollViewWidth {
-    return self.bounds.size.width;
+    UIEdgeInsets safe = UIEdgeInsetsZero;
+    if (@available(iOS 11.0, *)) {
+        safe = self.safeAreaInsets;
+    }
+    return MAX(0.0, self.bounds.size.width - safe.left - safe.right);
 }
 
 - (CGRect) tabScrollViewFrame:(CGFloat)tabHeight {
     
+    UIEdgeInsets safe = UIEdgeInsetsZero;
+    if (@available(iOS 11.0, *)) {
+        safe = self.safeAreaInsets;
+    }
     if (tabOrientation == TAB_ORIENATION_BOTTOM) {
         
         CGFloat y = fullScreen?CGRectGetMaxY(self.bounds):CGRectGetMaxY(self.bounds)-tabHeight;
-        return CGRectMake(0.0, y, [self tabScrollViewWidth], tabHeight);
+        return CGRectMake(safe.left, y, [self tabScrollViewWidth], tabHeight);
         
     } else {
         CGFloat y = fullScreen?-tabHeight:0;
-        return CGRectMake(0.0, y, [self tabScrollViewWidth], tabHeight);
+        return CGRectMake(safe.left, y, [self tabScrollViewWidth], tabHeight);
     }
     
 }

@@ -50,6 +50,7 @@ typedef enum {
 - (void) setState:(TabState) state animated:(BOOL) animated;
 - (void) setIndex:(NSInteger) newIndex animated:(BOOL)animated;
 - (void) handleTouchAtPoint:(CGPoint)point;
+- (void) refreshSafeAreaLayout;
 
 
 @property (nonatomic)            TabState     state;

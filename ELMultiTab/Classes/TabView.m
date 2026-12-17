@@ -523,8 +523,21 @@
     CGFloat bottomPadding = 0;
     if (@available(iOS 11.0, *)) {
         if (self.tabOrientation == TAB_ORIENATION_BOTTOM) {
-            UIWindow *window = UIApplication.sharedApplication.keyWindow;
-            bottomPadding = window.safeAreaInsets.bottom;
+            UIEdgeInsets safe = self.safeAreaInsets;
+            bottomPadding = safe.bottom;
+            if (bottomPadding == 0.0) {
+                UIView *sv = [self superview];
+                if (sv != nil) {
+                    safe = sv.safeAreaInsets;
+                }
+                bottomPadding = safe.bottom;
+            }
+            if (bottomPadding == 0.0) {
+                UIWindow *window = self.window;
+                if (window != nil) {
+                    bottomPadding = window.safeAreaInsets.bottom;
+                }
+            }
         }
     }
     
@@ -533,7 +546,22 @@
     
 }
 
+- (void)refreshSafeAreaLayout {
+    [self updateTabAreaHeight];
+    [self updateUI:NO oldState:state];
+}
+
 - (CGRect) tabFrame {
+
+    UIEdgeInsets safe = UIEdgeInsetsZero;
+    if (@available(iOS 11.0, *)) {
+        UIView *sv = [self superview];
+        if (sv != nil) {
+            safe = sv.safeAreaInsets;
+        } else {
+            safe = self.safeAreaInsets;
+        }
+    }
 
     if (tabOrientation == TAB_ORIENATION_BOTTOM) {
         
@@ -548,7 +576,7 @@
         UIView *sv = [self superview];
         CGFloat superViewH = sv.bounds.size.height;
         
-        CGFloat tabLeft = leftOffset + index * (tabWidth-tabOverlapWidth);
+        CGFloat tabLeft = safe.left + leftOffset + index * (tabWidth-tabOverlapWidth);
         return CGRectMake(tabLeft+dx, superViewH-tabAreaHeight, tabWidth, tabAreaHeight-tabTopSpace);
         
     } else {
@@ -560,7 +588,7 @@
             dy = 5.0;
         }
         
-        CGFloat tabLeft = leftOffset + index * (tabWidth-tabOverlapWidth);
+        CGFloat tabLeft = safe.left + leftOffset + index * (tabWidth-tabOverlapWidth);
         return CGRectMake(tabLeft+dx, tabTopSpace+dy, tabWidth, tabAreaHeight-tabTopSpace);    
     }
 }
