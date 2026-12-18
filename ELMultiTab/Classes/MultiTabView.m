@@ -50,6 +50,7 @@
         if ([v isKindOfClass:[TabContentView class]]) {
             TabContentView *tabContentView = (TabContentView *)v;
             [tabContentView.tabView refreshSafeAreaLayout];
+            [tabContentView setNeedsLayout];
         }
     }
     [self setNeedsLayout];

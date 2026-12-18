@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = "ELMultiTab"
-  s.version          = "1.3.1"
+  s.version          = "1.3.2"
   s.summary          = "A multi-tab user interface"
   s.description      = <<-DESC
 A multi-tab user interface like a desktop web browser

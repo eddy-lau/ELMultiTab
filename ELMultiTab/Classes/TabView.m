@@ -538,6 +538,14 @@
                     bottomPadding = window.safeAreaInsets.bottom;
                 }
             }
+#if defined(__IPHONE_27_1) && __IPHONE_OS_VERSION_MAX_ALLOWED >= __IPHONE_27_1
+            if (@available(iOS 27.1, *)) {
+                UITraitCollection *tc = self.window ? self.window.traitCollection : self.traitCollection;
+                if (tc.verticalBarEdge != UIVerticalBarEdgeUnspecified) {
+                    bottomPadding = MIN(bottomPadding, 14.0);
+                }
+            }
+#endif
         }
     }
     
